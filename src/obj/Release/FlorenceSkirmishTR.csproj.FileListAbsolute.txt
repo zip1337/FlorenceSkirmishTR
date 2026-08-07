@@ -1,0 +1,12 @@
+C:\Users\Administrator\Desktop\1_MOD\src\bin\Release\FlorenceSkirmishTR.deps.json
+C:\Users\Administrator\Desktop\1_MOD\src\bin\Release\FlorenceSkirmishTR.dll
+C:\Users\Administrator\Desktop\1_MOD\src\bin\Release\FlorenceSkirmishTR.pdb
+C:\Users\Administrator\Desktop\1_MOD\src\obj\Release\FlorenceSkirmishTR.csproj.AssemblyReference.cache
+C:\Users\Administrator\Desktop\1_MOD\src\obj\Release\FlorenceSkirmishTR.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Administrator\Desktop\1_MOD\src\obj\Release\FlorenceSkirmishTR.AssemblyInfoInputs.cache
+C:\Users\Administrator\Desktop\1_MOD\src\obj\Release\FlorenceSkirmishTR.AssemblyInfo.cs
+C:\Users\Administrator\Desktop\1_MOD\src\obj\Release\FlorenceSkirmishTR.csproj.CoreCompileInputs.cache
+C:\Users\Administrator\Desktop\1_MOD\src\obj\Release\FlorenceSkirmishTR.dll
+C:\Users\Administrator\Desktop\1_MOD\src\obj\Release\refint\FlorenceSkirmishTR.dll
+C:\Users\Administrator\Desktop\1_MOD\src\obj\Release\FlorenceSkirmishTR.pdb
+C:\Users\Administrator\Desktop\1_MOD\src\obj\Release\ref\FlorenceSkirmishTR.dll

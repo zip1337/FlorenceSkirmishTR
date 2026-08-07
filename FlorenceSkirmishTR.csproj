@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+    <AssemblyName>FlorenceSkirmishTR</AssemblyName>
+    <RootNamespace>FlorenceSkirmishTR</RootNamespace>
+    <LangVersion>10</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <!-- Sunucu kurulum yolu: dotnet build -p:BannerlordServerPath=... ile override edilebilir -->
+    <BannerlordServerPath Condition="'$(BannerlordServerPath)' == ''">C:\FlorenceDedicated</BannerlordServerPath>
+    <ServerBin>$(BannerlordServerPath)\bin\Win64_Shipping_Server</ServerBin>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- TUM TaleWorlds yonetilen DLL'leri otomatik referans:
+         eksik-transitif-referans (CS0012 / TaleWorlds.DotNet vb.) sinifi kokten biter. -->
+    <Reference Include="$(ServerBin)\TaleWorlds.*.dll"
+               Exclude="$(ServerBin)\TaleWorlds.Native.dll">
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>$(ServerBin)\Newtonsoft.Json.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <!-- Derleme sonrası DLL'i modül klasörüne kopyala -->
+  <Target Name="CopyToModule" AfterTargets="Build">
+    <MakeDir Directories="$(BannerlordServerPath)\Modules\FlorenceSkirmishTR\bin\Win64_Shipping_Server"/>
+    <Copy SourceFiles="$(TargetPath)"
+          DestinationFolder="$(BannerlordServerPath)\Modules\FlorenceSkirmishTR\bin\Win64_Shipping_Server"
+          OverwriteReadOnlyFiles="true"/>
+    <!-- Steam playerhosted inject zirhi: o modda oyun DLL'i Client klasorunde arar -->
+    <MakeDir Directories="$(BannerlordServerPath)\Modules\FlorenceSkirmishTR\bin\Win64_Shipping_Client"/>
+    <Copy SourceFiles="$(TargetPath)"
+          DestinationFolder="$(BannerlordServerPath)\Modules\FlorenceSkirmishTR\bin\Win64_Shipping_Client"
+          OverwriteReadOnlyFiles="true"/>
+    <Message Importance="high" Text="FlorenceSkirmishTR.dll kopyalandi -> $(BannerlordServerPath)\Modules\FlorenceSkirmishTR\bin\Win64_Shipping_Server"/>
+  </Target>
+
+</Project>

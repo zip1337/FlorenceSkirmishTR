@@ -1,0 +1,25 @@
+<Module>
+  <Name value="FlorenceSkirmishTR"/>
+  <Id value="FlorenceSkirmishTR"/>
+  <Version value="v2.0.0"/>
+  <Official value="false"/>
+  <DefaultModule value="false"/>
+  <SingleplayerModule value="false"/>
+  <MultiplayerModule value="true"/>
+  <ModuleCategory value="Multiplayer"/>
+  <DependedModules>
+    <DependedModule Id="Native"/>
+    <DependedModule Id="Multiplayer"/>
+  </DependedModules>
+  <SubModules>
+    <SubModule>
+      <Name value="FlorenceSkirmishTR"/>
+      <DLLName value="FlorenceSkirmishTR.dll"/>
+      <SubModuleClassType value="FlorenceSkirmishTR.FlorenceSubModule"/>
+      <Tags>
+        <Tag key="DedicatedServerType" value="all"/>
+        <Tag key="IsNoRenderModeElement" value="false"/>
+      </Tags>
+    </SubModule>
+  </SubModules>
+</Module>

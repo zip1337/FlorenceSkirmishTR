@@ -1,0 +1,24 @@
+# .NET derleme çıktıları / Build output
+bin/
+obj/
+*.user
+*.suo
+.vs/
+
+# Çalışma zamanı verisi ve gizli yapılandırma / Runtime data and secret config
+fsk_config.json
+gameServers.json
+/Data/
+.env
+.env.*
+!.env.example
+
+# Oyun dosyaları dağıtılamaz / Game files must not be redistributed
+TaleWorlds.*.dll
+
+# Loglar, editör ve işletim sistemi / Logs, editor and OS
+*.log
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini

@@ -2,23 +2,29 @@
 
   <PropertyGroup>
     <TargetFramework>net6.0</TargetFramework>
+    <CheckEolTargetFramework>false</CheckEolTargetFramework>
     <PlatformTarget>AnyCPU</PlatformTarget>
     <Platforms>AnyCPU</Platforms>
     <AssemblyName>FlorenceSkirmishTR</AssemblyName>
     <RootNamespace>FlorenceSkirmishTR</RootNamespace>
+    <Version>3.0.1</Version>
     <LangVersion>10</LangVersion>
     <Nullable>disable</Nullable>
     <ImplicitUsings>disable</ImplicitUsings>
-    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <!-- Derleyenin kullanıcı adı ve klasör yolu DLL'e girmesin -->
+    <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
     <!-- Sunucu kurulum yolu: dotnet build -p:BannerlordServerPath=... ile override edilebilir -->
     <BannerlordServerPath Condition="'$(BannerlordServerPath)' == ''">C:\FlorenceDedicated</BannerlordServerPath>
     <ServerBin>$(BannerlordServerPath)\bin\Win64_Shipping_Server</ServerBin>
+    <UseServerFiles Condition="Exists('$(ServerBin)\TaleWorlds.MountAndBlade.dll')">true</UseServerFiles>
+    <!-- Sunucu yoksa kullanılacak referans paketi sürümü -->
+    <BannerlordVersion Condition="'$(BannerlordVersion)' == ''">1.5.7.125802</BannerlordVersion>
   </PropertyGroup>
 
-  <ItemGroup>
-    <!-- TUM TaleWorlds yonetilen DLL'leri otomatik referans:
-         eksik-transitif-referans (CS0012 / TaleWorlds.DotNet vb.) sinifi kokten biter. -->
+  <!-- Sunucu kuruluysa: TÜM TaleWorlds yönetilen DLL'leri doğrudan ondan referans alınır. -->
+  <ItemGroup Condition="'$(UseServerFiles)' == 'true'">
     <Reference Include="$(ServerBin)\TaleWorlds.*.dll"
                Exclude="$(ServerBin)\TaleWorlds.Native.dll">
       <Private>false</Private>
@@ -29,8 +35,16 @@
     </Reference>
   </ItemGroup>
 
+  <!-- Sunucu yoksa (CI, katkıcılar): BUTR'ın yalnızca imza içeren referans paketleri. -->
+  <ItemGroup Condition="'$(UseServerFiles)' != 'true'">
+    <PackageReference Include="Bannerlord.ReferenceAssemblies.Core" Version="$(BannerlordVersion)" PrivateAssets="all" ExcludeAssets="runtime" />
+    <PackageReference Include="Bannerlord.ReferenceAssemblies.Native" Version="$(BannerlordVersion)" PrivateAssets="all" ExcludeAssets="runtime" />
+    <PackageReference Include="Bannerlord.ReferenceAssemblies.Multiplayer" Version="$(BannerlordVersion)" PrivateAssets="all" ExcludeAssets="runtime" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" PrivateAssets="all" ExcludeAssets="runtime" />
+  </ItemGroup>
+
   <!-- Derleme sonrası DLL'i modül klasörüne kopyala -->
-  <Target Name="CopyToModule" AfterTargets="Build">
+  <Target Name="CopyToModule" AfterTargets="Build" Condition="'$(UseServerFiles)' == 'true'">
     <MakeDir Directories="$(BannerlordServerPath)\Modules\FlorenceSkirmishTR\bin\Win64_Shipping_Server"/>
     <Copy SourceFiles="$(TargetPath)"
           DestinationFolder="$(BannerlordServerPath)\Modules\FlorenceSkirmishTR\bin\Win64_Shipping_Server"

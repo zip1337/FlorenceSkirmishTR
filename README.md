@@ -1,15 +1,11 @@
 # FlorenceSkirmishTR
 
+[![CI](https://github.com/zip1337/FlorenceSkirmishTR/actions/workflows/ci.yml/badge.svg)](https://github.com/zip1337/FlorenceSkirmishTR/actions/workflows/ci.yml)
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 ![.NET](https://img.shields.io/badge/.NET-6.0-512BD4.svg)
 ![Game](https://img.shields.io/badge/Bannerlord-Dedicated%20Server-8B0000.svg)
 
 **[Türkçe](#türkçe)** | **[English](#english)**
-
-<!-- EKRAN GÖRÜNTÜSÜ / SCREENSHOT: docs/screenshot.png dosyasını ekleyip aşağıdaki satırı yorumdan çıkar.
-![FlorenceSkirmishTR](docs/screenshot.png)
--->
-> 📷 _Ekran görüntüsü eklenecek / Screenshot coming soon_
 
 ---
 
@@ -33,14 +29,16 @@ Mount & Blade II: Bannerlord dedicated server'ları için, sunucu tarafında ça
 ### Gereksinimler
 
 - Windows ve Mount & Blade II: Bannerlord Dedicated Server
-- .NET 6 SDK (derleme için)
+- Kaynaktan derlemek için .NET 6 SDK veya üzeri
 - Maç yönetimi için HTTP arayüzünü uygulayan bir bot
 
-TaleWorlds DLL'leri bu depoda yer almaz; derleme sırasında kendi sunucu kurulumundan okunur.
+TaleWorlds DLL'leri bu depoda yer almaz; derleme sırasında kendi sunucu kurulumundan, yoksa [BUTR referans paketlerinden](https://github.com/BUTR/Bannerlord.ReferenceAssemblies) okunur. Mod, 1.4.8 ve 1.5.7 sürümlerinin API'siyle derlenerek denetlenir.
 
 ### Kurulum
 
-**Otomatik:** Sunucuyu bulur, gerekirse .NET 6 SDK'yı `C:\dotnet6` klasörüne kurar, modu derler ve yapılandırmayı yazar. Ayrıca `Modules\Native` içine, yoksa, beş örnek lobi dosyası ekler.
+**Hazır paket:** [Releases](https://github.com/zip1337/FlorenceSkirmishTR/releases) sayfasından zip dosyasını indir ve içindeki `FlorenceSkirmishTR` klasörünü sunucunun `Modules` klasörüne kopyala.
+
+**Otomatik (kaynaktan):** Sunucuyu bulur, gerekirse .NET 6 SDK'yı `C:\dotnet6` klasörüne kurar, modu derler ve yapılandırmayı yazar. Ayrıca `Modules\Native` içine, yoksa, beş örnek lobi dosyası ekler.
 
 ```powershell
 .\otomatikkur.bat "C:\SunucuKlasoru"
@@ -54,7 +52,7 @@ Sunucuyu başlatırken modül listesine modu ekle:
 _MODULES_*Native*Multiplayer*FlorenceSkirmishTR*_MODULES_
 ```
 
-Konsolda `FlorenceSkirmishTR v3.0.0` ve `Bot köprüsü dinliyor` satırlarını görmelisin.
+Konsolda `FlorenceSkirmishTR v3.0.1` ve `Bot köprüsü dinliyor` satırlarını görmelisin.
 
 ### Yapılandırma
 
@@ -142,14 +140,16 @@ A server-side Skirmish matchmaking and statistics mod for Mount & Blade II: Bann
 ### Requirements
 
 - Windows and the Mount & Blade II: Bannerlord Dedicated Server
-- .NET 6 SDK (to build)
+- .NET 6 SDK or newer, to build from source
 - A bot that implements the HTTP interface, for match management
 
-TaleWorlds DLLs are not included; the build reads them from your own server installation.
+TaleWorlds DLLs are not included; the build reads them from your own server installation or, without one, from the [BUTR reference packages](https://github.com/BUTR/Bannerlord.ReferenceAssemblies). The mod is checked by building it against the 1.4.8 and 1.5.7 APIs.
 
 ### Installation
 
-**Automatic:** finds the server, installs the .NET 6 SDK to `C:\dotnet6` if needed, builds the mod and writes the configuration. It also adds five sample lobby files to `Modules\Native` if they do not exist.
+**Prebuilt:** download the zip from [Releases](https://github.com/zip1337/FlorenceSkirmishTR/releases) and copy the `FlorenceSkirmishTR` folder into the `Modules` folder of your server.
+
+**Automatic (from source):** finds the server, installs the .NET 6 SDK to `C:\dotnet6` if needed, builds the mod and writes the configuration. It also adds five sample lobby files to `Modules\Native` if they do not exist.
 
 ```powershell
 .\otomatikkur.bat "C:\ServerFolder"
@@ -163,7 +163,7 @@ Add the mod to the module list when you start the server:
 _MODULES_*Native*Multiplayer*FlorenceSkirmishTR*_MODULES_
 ```
 
-The console should show `FlorenceSkirmishTR v3.0.0` and `Bot köprüsü dinliyor` (the bot bridge is listening).
+The console should show `FlorenceSkirmishTR v3.0.1` and `Bot köprüsü dinliyor` (the bot bridge is listening).
 
 ### Configuration
 

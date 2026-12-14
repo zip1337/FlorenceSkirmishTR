@@ -35,6 +35,8 @@ namespace FlorenceSkirmishTR
                 _listener.Start();
                 Task.Run(AcceptLoop);
                 FLog.Info($"Bot köprüsü dinliyor: {prefix}  (lobby={cfg.LobbyId})");
+                if (string.IsNullOrEmpty(cfg.BotToken))
+                    FLog.Warn("BotToken BOŞ: bu makinedeki her program maç başlatıp bitirebilir. fsk_config.json içinde BotToken belirle.");
             }
             catch (Exception e)
             {

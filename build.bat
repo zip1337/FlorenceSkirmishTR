@@ -1,6 +1,6 @@
 @echo off
 REM ============================================================
-REM  FlorenceSkirmishTR v2 - derleme
+REM  FlorenceSkirmishTR - derleme
 REM  Gereksinim: .NET 6 SDK (dotnet --version ile kontrol et)
 REM  Sunucu yolu farkliysa asagidaki degiskeni degistir.
 REM ============================================================
@@ -25,8 +25,8 @@ echo.
 echo ============================================================
 echo  TAMAM.
 echo  DLL:    %SERVERPATH%\Modules\FlorenceSkirmishTR\bin\Win64_Shipping_Server\FlorenceSkirmishTR.dll
-echo  Config: %SERVERPATH%\Modules\FlorenceSkirmishTR\florence_config.json (ilk calismada olusur)
+echo  Config: %SERVERPATH%\Modules\FlorenceSkirmishTR\fsk_config.json (ilk calismada olusur)
 echo  Data:   %SERVERPATH%\Modules\FlorenceSkirmishTR\Data\
-echo  Konsolda gormen gereken satir:  [FSK] FlorenceSkirmishTR v3.0.0.
+echo  Konsolda gormen gereken satir:  [FSK] FlorenceSkirmishTR v3.0.1.
 echo ============================================================
 pause

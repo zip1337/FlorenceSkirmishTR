@@ -10,13 +10,17 @@
 
 ### Derleme
 
-.NET 6 SDK ve kurulu bir Bannerlord Dedicated Server gerekir:
+Yalnızca .NET SDK (6 veya üzeri) gerekir, oyunun kurulu olması şart değil:
+
+```powershell
+dotnet build src\FlorenceSkirmishTR.csproj -c Release
+```
+
+Sunucun varsa yolunu ver; derleme DLL'i doğrudan `Modules\FlorenceSkirmishTR` klasörüne de kopyalar:
 
 ```powershell
 dotnet build src\FlorenceSkirmishTR.csproj -c Release -p:BannerlordServerPath="C:\SunucuKlasoru"
 ```
-
-Derleme, DLL'i sunucunun `Modules\FlorenceSkirmishTR` klasörüne de kopyalar.
 
 | Dosya | Görevi |
 |---|---|
@@ -32,7 +36,7 @@ Derleme, DLL'i sunucunun `Modules\FlorenceSkirmishTR` klasörüne de kopyalar.
 
 1. Depoyu fork'la ve `main`'den bir branch aç (`fix/...`, `feat/...`, `docs/...`).
 2. Her PR tek bir konuyu ele alsın.
-3. Otomatik test yok; değişikliği gerçek bir sunucuda dene ve sunucu sürümünü PR'a yaz.
+3. CI yalnızca derlemeyi ve modül dosyalarını denetler; değişikliği gerçek bir sunucuda dene ve sunucu sürümünü PR'a yaz.
 4. Bota giden JSON alanlarını değiştiriyorsan açıkça belirt, mevcut botları bozabilir.
 5. Kullanıcıyı etkileyen değişiklikleri [CHANGELOG.md](CHANGELOG.md) dosyasına ekle.
 6. TaleWorlds DLL'i, `bin/`, `obj/` veya `fsk_config.json` commit'leme.
@@ -47,13 +51,17 @@ Check the open issues first, then open a new one with the matching template. Rem
 
 ### Building
 
-You need the .NET 6 SDK and an installed Bannerlord Dedicated Server:
+You only need the .NET SDK (6 or newer); the game does not have to be installed:
+
+```powershell
+dotnet build src\FlorenceSkirmishTR.csproj -c Release
+```
+
+If you have a server, pass its path and the build also copies the DLL into `Modules\FlorenceSkirmishTR`:
 
 ```powershell
 dotnet build src\FlorenceSkirmishTR.csproj -c Release -p:BannerlordServerPath="C:\ServerFolder"
 ```
-
-The build also copies the DLL into the server's `Modules\FlorenceSkirmishTR` folder.
 
 | File | Purpose |
 |---|---|
@@ -69,7 +77,7 @@ The build also copies the DLL into the server's `Modules\FlorenceSkirmishTR` fol
 
 1. Fork the repository and branch from `main` (`fix/...`, `feat/...`, `docs/...`).
 2. Keep each PR to one topic.
-3. There are no automated tests; try the change on a real server and mention the server version in the PR.
+3. CI only checks the build and the module files; try the change on a real server and mention the server version in the PR.
 4. Call out any change to the JSON sent to the bot, since it can break existing bots.
 5. Add user-facing changes to [CHANGELOG.md](CHANGELOG.md).
 6. Do not commit TaleWorlds DLLs, `bin/`, `obj/` or `fsk_config.json`.

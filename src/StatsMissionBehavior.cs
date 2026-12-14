@@ -617,7 +617,11 @@ namespace FlorenceSkirmishTR
 
         // ---- maç sonu -------------------------------------------------------
 
-        private void FinalizeMatch(string reason)
+        /// <summary>
+        /// Açık seti kapatır ve kaydı MatchDirector'a teslim eder. Yalnızca ilk çağrı etkilidir:
+        /// MM maçında maç biterken, diğer durumlarda mission kaldırılırken çağrılır.
+        /// </summary>
+        public void FinalizeMatch(string reason)
         {
             if (_finalized) return;
             _finalized = true;
@@ -754,40 +758,7 @@ namespace FlorenceSkirmishTR
             return rows;
         }
 
-        /// <summary>Mission'ı KAPATMADAN mevcut verinin MatchRecord kopyasını üretir.</summary>
-        public MatchRecord SnapshotRecord()
-        {
-            var rec = new MatchRecord
-            {
-                MatchId = _matchStartUtc.ToString("yyyyMMdd_HHmmss"),
-                ServerName = FlorenceConfig.Instance.LobbyName,
-                Map = Mission?.SceneName ?? "?",
-                GameType = "Skirmish",
-                StartUtc = _matchStartUtc,
-                EndUtc = DateTime.UtcNow,
-                DurationSeconds = Now - _missionStartTime,
-                Sets = _sets.ToList()
-            };
-            var pids = new HashSet<string>(_entries.Keys);
-            foreach (var k in _setStats.Keys) pids.Add(k);
-            foreach (var pid in pids)
-            {
-                _names.TryGetValue(pid, out var name);
-                var entry = new PlayerMatchEntry { PlayerId = pid, Username = name ?? pid };
-                if (_entries.TryGetValue(pid, out var e))
-                {
-                    foreach (var kv in e.Sets) entry.Sets[kv.Key] = kv.Value;
-                    foreach (var kv in e.SideBySet) entry.SideBySet[kv.Key] = kv.Value;
-                    foreach (var kv in e.CultureBySet) entry.CultureBySet[kv.Key] = kv.Value;
-                    entry.Total.Merge(e.Total);
-                }
-                if (_setStats.TryGetValue(pid, out var cur)) entry.Total.Merge(cur);
-                rec.Players.Add(entry);
-            }
-            return rec;
-        }
-
-        // Konsoldan durum: florence.status
+        // Konsoldan durum: fsk.status
         public string StatusText()
         {
             return $"FLRC-STATS: {_entries.Count} oyuncu, set {_setIndex}, round {_roundIndexInSet}, " +

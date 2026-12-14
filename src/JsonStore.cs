@@ -14,8 +14,7 @@ namespace FlorenceSkirmishTR
     /// Çıktılar:
     ///   Data/matches/match_YYYYMMDD_HHMMSS.json  -> matchhistory sayfası verisi
     ///   Data/players/&lt;playerId&gt;.json         -> profil sayfası verisi (kümülatif)
-    /// Opsiyonel: config'te BotPostUrl doluysa maç JSON'u oraya POST edilir.
-    /// POST asla oyun thread'ini bloklamaz.
+    /// Bota gönderim burada değil, BotLink içindedir.
     /// </summary>
     public static class JsonStore
     {

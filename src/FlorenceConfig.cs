@@ -91,7 +91,7 @@ namespace FlorenceSkirmishTR
 
     public static class FLog
     {
-        public const string Build = "FlorenceSkirmishTR v3.0.0";
+        public const string Build = "FlorenceSkirmishTR v3.0.1";
         public const string Credit = "zip1337 tarafından özenle hazırlandı";
 
         public static void Info(string msg)

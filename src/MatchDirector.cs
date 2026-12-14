@@ -420,10 +420,16 @@ namespace FlorenceSkirmishTR
                 FLog.Warn("FinishMatch skor eşit çağrıldı — bu olmamalıydı (Altın Vuruş kaçtı?).");
             }
 
-            // Aktif mission'ın verisini de al (behavior finalize'ı OnRemoveBehavior'da tetiklenecek;
-            // burada mevcut anlık veriden birleşik kayıt kur)
-            var combined = FlatAdapter.BuildCombinedRecord(this, _behavior, _phaseRecords);
-            var flat = FlatAdapter.BuildFinal(this, _behavior, combined, winner, reasonText);
+            // Aktif mission'ı ŞİMDİ kapat: son setin puanı hesaplanır, kaydı ve kill matrisi
+            // OnMissionFinished ile faz kayıtlarına eklenir. Finalize tek seferliktir; mission
+            // sonradan kaldırılırken aynı bölüm ikinci kez kaydedilmez.
+            var behavior = _behavior;
+            try { behavior?.FinalizeMatch("maç sonu"); }
+            catch (Exception e) { FLog.Warn("Maç sonu finalize hatası: " + e.Message); }
+            _behavior = null;
+
+            var combined = FlatAdapter.BuildCombinedRecord(this, _phaseRecords);
+            var flat = FlatAdapter.BuildFinal(this, behavior, combined, winner, reasonText);
 
             JsonStore.SaveMatch(combined);
             JsonStore.MergeAggregates(combined, _killMatrixAll, _namesAll, _factionAll);

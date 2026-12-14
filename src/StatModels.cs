@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using Newtonsoft.Json;
 
-namespace FlorenceSkirmishTR
+namespace PublicSkirmish
 {
     /// <summary>Vuruş kategorileri — bannerlord.gg'deki 6'lı kırılımın birebir karşılığı.</summary>
     public enum HitCategory

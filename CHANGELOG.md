@@ -3,6 +3,16 @@
 Biçim [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), sürümler [Semantic Versioning](https://semver.org/) esaslıdır.
 The format follows Keep a Changelog and the project uses Semantic Versioning.
 
+## [4.0.0] - 2026-12-14
+
+### Changed
+- **Modülün adı artık PublicSkirmish.** Sunucunun ve botun modül listesinde `FlorenceSkirmishTR` yerine `PublicSkirmish` yazılmalı; ikisi birlikte yüklenmemeli.
+  (The module is now called PublicSkirmish. Update the module list of the server and the bot, and do not load both.)
+- Ayarlar ve oyuncu istatistikleri ilk açılışta eski klasörden kopyalanır, eski dosyalar silinmez.
+  (Settings and player statistics are copied from the old folder on first start.)
+- `fsk.*` komutları, `FSK_*` değişkenleri ve botla paylaşılan JSON ile başlıklar değişmedi.
+  (Commands, environment variables and the bot interface are unchanged.)
+
 ## [3.0.1] - 2026-12-14
 
 ### Fixed

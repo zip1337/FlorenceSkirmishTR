@@ -6,7 +6,7 @@ using ServerMessage = NetworkMessages.FromServer.ServerMessage;
 using PlayerMessageAll = NetworkMessages.FromClient.PlayerMessageAll;
 using PlayerMessageTeam = NetworkMessages.FromClient.PlayerMessageTeam;
 
-namespace FlorenceSkirmishTR
+namespace PublicSkirmish
 {
     /// <summary>
     /// Sunucu duyuruları. Broadcast = herkese, Whisper = tek oyuncuya.

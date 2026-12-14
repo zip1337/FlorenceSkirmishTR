@@ -1,6 +1,6 @@
-# FlorenceSkirmishTR
+# PublicSkirmish
 
-[![CI](https://github.com/zip1337/FlorenceSkirmishTR/actions/workflows/ci.yml/badge.svg)](https://github.com/zip1337/FlorenceSkirmishTR/actions/workflows/ci.yml)
+[![CI](https://github.com/zip1337/PublicSkirmish-source/actions/workflows/ci.yml/badge.svg)](https://github.com/zip1337/PublicSkirmish-source/actions/workflows/ci.yml)
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 ![.NET](https://img.shields.io/badge/.NET-6.0-512BD4.svg)
 ![Game](https://img.shields.io/badge/Bannerlord-Dedicated%20Server-8B0000.svg)
@@ -36,7 +36,7 @@ TaleWorlds DLL'leri bu depoda yer almaz; derleme sırasında kendi sunucu kurulu
 
 ### Kurulum
 
-**Hazır paket:** [Releases](https://github.com/zip1337/FlorenceSkirmishTR/releases) sayfasından zip dosyasını indir ve içindeki `FlorenceSkirmishTR` klasörünü sunucunun `Modules` klasörüne kopyala.
+**Hazır paket:** [Releases](https://github.com/zip1337/PublicSkirmish-source/releases) sayfasından zip dosyasını indir ve içindeki `PublicSkirmish` klasörünü sunucunun `Modules` klasörüne kopyala.
 
 **Otomatik (kaynaktan):** Sunucuyu bulur, gerekirse .NET 6 SDK'yı `C:\dotnet6` klasörüne kurar, modu derler ve yapılandırmayı yazar. Ayrıca `Modules\Native` içine, yoksa, beş örnek lobi dosyası ekler.
 
@@ -49,14 +49,14 @@ TaleWorlds DLL'leri bu depoda yer almaz; derleme sırasında kendi sunucu kurulu
 Sunucuyu başlatırken modül listesine modu ekle:
 
 ```
-_MODULES_*Native*Multiplayer*FlorenceSkirmishTR*_MODULES_
+_MODULES_*Native*Multiplayer*PublicSkirmish*_MODULES_
 ```
 
-Konsolda `FlorenceSkirmishTR v3.0.1` ve `Bot köprüsü dinliyor` satırlarını görmelisin.
+Konsolda `PublicSkirmish v4.0.0` ve `Bot köprüsü dinliyor` satırlarını görmelisin.
 
 ### Yapılandırma
 
-`Modules/FlorenceSkirmishTR/fsk_config.json` ilk çalıştırmada oluşur.
+`Modules/PublicSkirmish/fsk_config.json` ilk çalıştırmada oluşur.
 
 | Ayar | Varsayılan | Açıklama |
 |---|---|---|
@@ -82,7 +82,7 @@ Her lobi için farklı değer vermek üzere `FSK_PORT`, `FSK_LOBBY` ve `FSK_LOBB
 | `fsk.ab <mesaj>` | Sunucu konsolu | Herkese duyuru |
 | `fsk.reload_config` | Sunucu konsolu | Yapılandırmayı yeniden okur |
 
-Kayıtlar `Modules/FlorenceSkirmishTR/Data/` altındadır: `matches/` maçları, `players/` oyuncu profillerini, `active_match.json` ise süren maçın durumunu tutar.
+Kayıtlar `Modules/PublicSkirmish/Data/` altındadır: `matches/` maçları, `players/` oyuncu profillerini, `active_match.json` ise süren maçın durumunu tutar.
 
 ### HTTP arayüzü
 
@@ -147,7 +147,7 @@ TaleWorlds DLLs are not included; the build reads them from your own server inst
 
 ### Installation
 
-**Prebuilt:** download the zip from [Releases](https://github.com/zip1337/FlorenceSkirmishTR/releases) and copy the `FlorenceSkirmishTR` folder into the `Modules` folder of your server.
+**Prebuilt:** download the zip from [Releases](https://github.com/zip1337/PublicSkirmish-source/releases) and copy the `PublicSkirmish` folder into the `Modules` folder of your server.
 
 **Automatic (from source):** finds the server, installs the .NET 6 SDK to `C:\dotnet6` if needed, builds the mod and writes the configuration. It also adds five sample lobby files to `Modules\Native` if they do not exist.
 
@@ -160,14 +160,14 @@ TaleWorlds DLLs are not included; the build reads them from your own server inst
 Add the mod to the module list when you start the server:
 
 ```
-_MODULES_*Native*Multiplayer*FlorenceSkirmishTR*_MODULES_
+_MODULES_*Native*Multiplayer*PublicSkirmish*_MODULES_
 ```
 
-The console should show `FlorenceSkirmishTR v3.0.1` and `Bot köprüsü dinliyor` (the bot bridge is listening).
+The console should show `PublicSkirmish v4.0.0` and `Bot köprüsü dinliyor` (the bot bridge is listening).
 
 ### Configuration
 
-`Modules/FlorenceSkirmishTR/fsk_config.json` is created on first run.
+`Modules/PublicSkirmish/fsk_config.json` is created on first run.
 
 | Setting | Default | Description |
 |---|---|---|
@@ -193,7 +193,7 @@ Use the `FSK_PORT`, `FSK_LOBBY` and `FSK_LOBBY_NAME` environment variables to ov
 | `fsk.ab <message>` | Server console | Broadcasts a message |
 | `fsk.reload_config` | Server console | Reloads the configuration |
 
-Records are stored in `Modules/FlorenceSkirmishTR/Data/`: `matches/` holds matches, `players/` holds player profiles and `active_match.json` holds the state of the current match. In-game messages are in Turkish.
+Records are stored in `Modules/PublicSkirmish/Data/`: `matches/` holds matches, `players/` holds player profiles and `active_match.json` holds the state of the current match. In-game messages are in Turkish.
 
 ### HTTP interface
 

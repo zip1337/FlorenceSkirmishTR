@@ -7,7 +7,7 @@ using Newtonsoft.Json.Linq;
 using TaleWorlds.Core;
 using TaleWorlds.MountAndBlade;
 
-namespace FlorenceSkirmishTR
+namespace PublicSkirmish
 {
     /// <summary>
     /// Mission'lar ARASINDA yaşayan tekil maç beyni.
@@ -23,7 +23,7 @@ namespace FlorenceSkirmishTR
         private static MatchDirector _instance;
         public static MatchDirector Instance => _instance ?? (_instance = new MatchDirector());
 
-        private static string StatePath => Path.Combine(FlorenceConfig.DataDir, "active_match.json");
+        private static string StatePath => Path.Combine(SkirmishConfig.DataDir, "active_match.json");
 
         // ---- roster modeli (bottan gelen) ----
         public class RosterRow
@@ -124,7 +124,7 @@ namespace FlorenceSkirmishTR
                 _phaseRecords.Clear(); _killMatrixAll.Clear(); _namesAll.Clear(); _factionAll.Clear();
                 m.Phase = Phase.WaitingMap;
                 m.RoundsInPhase = 0; m.ScoreA = 0; m.ScoreB = 0;
-                ApplyNextMapOptions(m.Map, m.CultureA, m.CultureB, FlorenceConfig.Instance.RoundsPerSet);
+                ApplyNextMapOptions(m.Map, m.CultureA, m.CultureB, SkirmishConfig.Instance.RoundsPerSet);
                 // Yanlış haritada boş mission dönüyorsa kes, kilitli haritaya geçsin
                 TryEndCurrentMission("roster kilidi — kilitli haritaya geçiş");
             }
@@ -148,9 +148,9 @@ namespace FlorenceSkirmishTR
             return JsonConvert.SerializeObject(new
             {
                 ok = true,
-                service = "FlorenceSkirmishTR",
+                service = LegacyData.OldModuleId, // bot sözleşmesi: mevcut botlar bu değeri bekliyor olabilir
                 build = FLog.Build,
-                lobby = FlorenceConfig.Instance.LobbyId,
+                lobby = SkirmishConfig.Instance.LobbyId,
                 gameId = M?.GameId ?? 0,
                 phase = (M?.Phase ?? Phase.Idle).ToString(),
                 scoreA = M?.ScoreA ?? 0,
@@ -205,7 +205,7 @@ namespace FlorenceSkirmishTR
             Announcer.Broadcast($"Skor: {M.TeamNameA} {M.ScoreA} – {M.ScoreB} {M.TeamNameB}");
             Persist();
 
-            int perSet = FlorenceConfig.Instance.RoundsPerSet;
+            int perSet = SkirmishConfig.Instance.RoundsPerSet;
 
             if (M.Phase == Phase.Set1 && M.RoundsInPhase >= perSet)
             {
@@ -225,7 +225,7 @@ namespace FlorenceSkirmishTR
                 else
                 {
                     M.Phase = Phase.GoldenPending;
-                    var gc = FlorenceConfig.Instance.GoldenCulture;
+                    var gc = SkirmishConfig.Instance.GoldenCulture;
                     ApplyNextMapOptions(M.Map, gc, gc, 1);
                     Announcer.Broadcast("3 – 3! ALTIN VURUŞ hazırlanıyor…");
                     Persist();
@@ -285,7 +285,7 @@ namespace FlorenceSkirmishTR
                 _lastEnforce = now;
                 EnforceTeams(mission, now);
             }
-            if (now - _lastLive >= FlorenceConfig.Instance.LiveIntervalSeconds)
+            if (now - _lastLive >= SkirmishConfig.Instance.LiveIntervalSeconds)
             {
                 _lastLive = now;
                 BotLink.PostLiveStats(FlatAdapter.BuildLive(this, _behavior));
@@ -344,7 +344,7 @@ namespace FlorenceSkirmishTR
             row.Verified = true;
             Persist();
             Announcer.Whisper(peer, $"✅ Doğrulandı! Takımın: {(row.Team == "A" ? M.TeamNameA : M.TeamNameB)}. Takımına taşınıyorsun.");
-            BotLink.PostLink(row.DiscordId, pid, peer.UserName, M.GameId, FlorenceConfig.Instance.LobbyId);
+            BotLink.PostLink(row.DiscordId, pid, peer.UserName, M.GameId, SkirmishConfig.Instance.LobbyId);
             FLog.Info($"Doğrulama: {peer.UserName} -> {row.DisplayName} (Takım {row.Team})");
             return true;
         }
@@ -503,7 +503,7 @@ namespace FlorenceSkirmishTR
         {
             try
             {
-                Directory.CreateDirectory(FlorenceConfig.DataDir);
+                Directory.CreateDirectory(SkirmishConfig.DataDir);
                 File.WriteAllText(StatePath, JsonConvert.SerializeObject(M, Formatting.Indented));
             }
             catch (Exception e) { FLog.Warn("State yazılamadı: " + e.Message); }

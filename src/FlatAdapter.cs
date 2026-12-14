@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace FlorenceSkirmishTR
+namespace PublicSkirmish
 {
     /// <summary>Bot embed'lerinin okuduğu flat "stats" şeklini üretir (discordStats.js sözleşmesi).</summary>
     public static class FlatAdapter
@@ -36,8 +36,8 @@ namespace FlorenceSkirmishTR
                 ["DefenderScore"] = m?.ScoreB ?? 0,
                 ["CultureTeam1"] = PhaseCulture(dir, true),
                 ["CultureTeam2"] = PhaseCulture(dir, false),
-                ["LobbyName"] = FlorenceConfig.Instance.LobbyName,
-                ["LobbyId"] = FlorenceConfig.Instance.LobbyId,
+                ["LobbyName"] = SkirmishConfig.Instance.LobbyName,
+                ["LobbyId"] = SkirmishConfig.Instance.LobbyId,
                 ["Phase"] = m?.Phase.ToString(),
                 ["Players"] = players
             };
@@ -72,8 +72,8 @@ namespace FlorenceSkirmishTR
                 ["MvpScore"] = mvp?.Score ?? 0,
                 ["FirstBlood"] = behavior?.FirstBlood,
                 ["RecentKills"] = feed.Select(f => new Dictionary<string, object> { ["Killer"] = f, ["Victim"] = "" }).ToList(),
-                ["LobbyName"] = FlorenceConfig.Instance.LobbyName,
-                ["LobbyId"] = FlorenceConfig.Instance.LobbyId,
+                ["LobbyName"] = SkirmishConfig.Instance.LobbyName,
+                ["LobbyId"] = SkirmishConfig.Instance.LobbyId,
                 ["Reason"] = reason,
                 ["Players"] = players
             };
@@ -88,7 +88,7 @@ namespace FlorenceSkirmishTR
             var combined = new MatchRecord
             {
                 MatchId = (m?.GameId ?? 0) > 0 ? ("game_" + m.GameId) : DateTime.UtcNow.ToString("yyyyMMdd_HHmmss"),
-                ServerName = FlorenceConfig.Instance.LobbyName,
+                ServerName = SkirmishConfig.Instance.LobbyName,
                 Map = m?.Map ?? all.FirstOrDefault()?.Map ?? "?",
                 GameType = "Skirmish",
                 StartUtc = m?.StartedUtc ?? all.FirstOrDefault()?.StartUtc ?? DateTime.UtcNow,
@@ -176,7 +176,7 @@ namespace FlorenceSkirmishTR
         {
             var m = dir.M;
             if (m == null) return 0;
-            int perSet = FlorenceConfig.Instance.RoundsPerSet;
+            int perSet = SkirmishConfig.Instance.RoundsPerSet;
             switch (m.Phase)
             {
                 case MatchDirector.Phase.Set1: return m.RoundsInPhase;
@@ -193,7 +193,7 @@ namespace FlorenceSkirmishTR
             var m = dir.M;
             if (m == null) return "?";
             if (m.Phase == MatchDirector.Phase.Golden || m.Phase == MatchDirector.Phase.GoldenPending)
-                return FlorenceConfig.Instance.GoldenCulture;
+                return SkirmishConfig.Instance.GoldenCulture;
             bool swapped = m.Phase == MatchDirector.Phase.Set2 || m.Phase == MatchDirector.Phase.Set2Pending;
             if (team1) return swapped ? m.CultureB : m.CultureA;
             return swapped ? m.CultureA : m.CultureB;

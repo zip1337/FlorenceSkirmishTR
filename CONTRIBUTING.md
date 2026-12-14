@@ -13,13 +13,13 @@
 Yalnızca .NET SDK (6 veya üzeri) gerekir, oyunun kurulu olması şart değil:
 
 ```powershell
-dotnet build src\FlorenceSkirmishTR.csproj -c Release
+dotnet build src\PublicSkirmish.csproj -c Release
 ```
 
-Sunucun varsa yolunu ver; derleme DLL'i doğrudan `Modules\FlorenceSkirmishTR` klasörüne de kopyalar:
+Sunucun varsa yolunu ver; derleme DLL'i doğrudan `Modules\PublicSkirmish` klasörüne de kopyalar:
 
 ```powershell
-dotnet build src\FlorenceSkirmishTR.csproj -c Release -p:BannerlordServerPath="C:\SunucuKlasoru"
+dotnet build src\PublicSkirmish.csproj -c Release -p:BannerlordServerPath="C:\SunucuKlasoru"
 ```
 
 | Dosya | Görevi |
@@ -30,7 +30,7 @@ dotnet build src\FlorenceSkirmishTR.csproj -c Release -p:BannerlordServerPath="C
 | `src/BotLink.cs` | Botla HTTP köprüsü |
 | `src/FlatAdapter.cs` | Bota giden JSON |
 | `src/JsonStore.cs`, `src/StatModels.cs` | Diske kayıt ve veri modelleri |
-| `src/ChatBehavior.cs`, `src/FlorenceConfig.cs` | Sohbet komutları ve yapılandırma |
+| `src/ChatBehavior.cs`, `src/SkirmishConfig.cs` | Sohbet komutları ve yapılandırma |
 
 ### Pull request
 
@@ -54,13 +54,13 @@ Check the open issues first, then open a new one with the matching template. Rem
 You only need the .NET SDK (6 or newer); the game does not have to be installed:
 
 ```powershell
-dotnet build src\FlorenceSkirmishTR.csproj -c Release
+dotnet build src\PublicSkirmish.csproj -c Release
 ```
 
-If you have a server, pass its path and the build also copies the DLL into `Modules\FlorenceSkirmishTR`:
+If you have a server, pass its path and the build also copies the DLL into `Modules\PublicSkirmish`:
 
 ```powershell
-dotnet build src\FlorenceSkirmishTR.csproj -c Release -p:BannerlordServerPath="C:\ServerFolder"
+dotnet build src\PublicSkirmish.csproj -c Release -p:BannerlordServerPath="C:\ServerFolder"
 ```
 
 | File | Purpose |
@@ -71,7 +71,7 @@ dotnet build src\FlorenceSkirmishTR.csproj -c Release -p:BannerlordServerPath="C
 | `src/BotLink.cs` | HTTP bridge to the bot |
 | `src/FlatAdapter.cs` | JSON sent to the bot |
 | `src/JsonStore.cs`, `src/StatModels.cs` | Storage and data models |
-| `src/ChatBehavior.cs`, `src/FlorenceConfig.cs` | Chat commands and configuration |
+| `src/ChatBehavior.cs`, `src/SkirmishConfig.cs` | Chat commands and configuration |
 
 ### Pull requests
 

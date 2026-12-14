@@ -8,7 +8,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Newtonsoft.Json;
 
-namespace FlorenceSkirmishTR
+namespace PublicSkirmish
 {
     /// <summary>
     /// Çıktılar:
@@ -18,8 +18,8 @@ namespace FlorenceSkirmishTR
     /// </summary>
     public static class JsonStore
     {
-        private static string MatchesDir => Path.Combine(FlorenceConfig.DataDir, "matches");
-        private static string PlayersDir => Path.Combine(FlorenceConfig.DataDir, "players");
+        private static string MatchesDir => Path.Combine(SkirmishConfig.DataDir, "matches");
+        private static string PlayersDir => Path.Combine(SkirmishConfig.DataDir, "players");
 
         public static void SaveMatch(MatchRecord record)
         {

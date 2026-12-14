@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using TaleWorlds.Library;
 using TaleWorlds.MountAndBlade;
 
-namespace FlorenceSkirmishTR
+namespace PublicSkirmish
 {
-    public class FlorenceSubModule : MBSubModuleBase
+    public class SkirmishSubModule : MBSubModuleBase
     {
         private static StatsMissionBehavior _current;
         private static bool _started;
@@ -42,7 +42,7 @@ namespace FlorenceSkirmishTR
             _started = true;
             try
             {
-                var cfg = FlorenceConfig.Instance;
+                var cfg = SkirmishConfig.Instance;
                 FLog.Info("==========================================================");
                 FLog.Info("  " + FLog.Build);
                 FLog.Info("  " + FLog.Credit);
@@ -88,8 +88,8 @@ namespace FlorenceSkirmishTR
         [CommandLineFunctionality.CommandLineArgumentFunction("reload_config", "fsk")]
         public static string ConsoleReloadConfig(List<string> args)
         {
-            FlorenceConfig.Reload();
-            var c = FlorenceConfig.Instance;
+            SkirmishConfig.Reload();
+            var c = SkirmishConfig.Instance;
             return $"Config yenilendi. Lobby={c.LobbyId} Port={c.ListenPort} Bot={c.BotBaseUrl}";
         }
 

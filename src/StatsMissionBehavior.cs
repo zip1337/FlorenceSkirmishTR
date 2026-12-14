@@ -5,7 +5,7 @@ using TaleWorlds.Core;
 using TaleWorlds.Library;
 using TaleWorlds.MountAndBlade;
 
-namespace FlorenceSkirmishTR
+namespace PublicSkirmish
 {
     /// <summary>
     /// Sunucu tarafı istatistik toplayıcı. Her multiplayer mission'a eklenir.
@@ -15,7 +15,7 @@ namespace FlorenceSkirmishTR
     {
         public override MissionBehaviorType BehaviorType => MissionBehaviorType.Other;
 
-        private FlorenceConfig Cfg => FlorenceConfig.Instance;
+        private SkirmishConfig Cfg => SkirmishConfig.Instance;
 
         // ---- iç veri yapıları ----------------------------------------------
 
@@ -720,7 +720,7 @@ namespace FlorenceSkirmishTR
         /// <summary>Mevcut mission'ın anlık satırları (kapanmış setler + aktif set toplamı).</summary>
         public List<LiveRow> BuildLiveRows()
         {
-            var cfg = FlorenceConfig.Instance;
+            var cfg = SkirmishConfig.Instance;
             var pings = new Dictionary<string, int>();
             try
             {

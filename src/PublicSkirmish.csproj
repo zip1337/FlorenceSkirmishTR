@@ -5,9 +5,9 @@
     <CheckEolTargetFramework>false</CheckEolTargetFramework>
     <PlatformTarget>AnyCPU</PlatformTarget>
     <Platforms>AnyCPU</Platforms>
-    <AssemblyName>FlorenceSkirmishTR</AssemblyName>
-    <RootNamespace>FlorenceSkirmishTR</RootNamespace>
-    <Version>3.0.1</Version>
+    <AssemblyName>PublicSkirmish</AssemblyName>
+    <RootNamespace>PublicSkirmish</RootNamespace>
+    <Version>4.0.0</Version>
     <LangVersion>10</LangVersion>
     <Nullable>disable</Nullable>
     <ImplicitUsings>disable</ImplicitUsings>
@@ -45,16 +45,16 @@
 
   <!-- Derleme sonrası DLL'i modül klasörüne kopyala -->
   <Target Name="CopyToModule" AfterTargets="Build" Condition="'$(UseServerFiles)' == 'true'">
-    <MakeDir Directories="$(BannerlordServerPath)\Modules\FlorenceSkirmishTR\bin\Win64_Shipping_Server"/>
+    <MakeDir Directories="$(BannerlordServerPath)\Modules\PublicSkirmish\bin\Win64_Shipping_Server"/>
     <Copy SourceFiles="$(TargetPath)"
-          DestinationFolder="$(BannerlordServerPath)\Modules\FlorenceSkirmishTR\bin\Win64_Shipping_Server"
+          DestinationFolder="$(BannerlordServerPath)\Modules\PublicSkirmish\bin\Win64_Shipping_Server"
           OverwriteReadOnlyFiles="true"/>
     <!-- Steam playerhosted inject zirhi: o modda oyun DLL'i Client klasorunde arar -->
-    <MakeDir Directories="$(BannerlordServerPath)\Modules\FlorenceSkirmishTR\bin\Win64_Shipping_Client"/>
+    <MakeDir Directories="$(BannerlordServerPath)\Modules\PublicSkirmish\bin\Win64_Shipping_Client"/>
     <Copy SourceFiles="$(TargetPath)"
-          DestinationFolder="$(BannerlordServerPath)\Modules\FlorenceSkirmishTR\bin\Win64_Shipping_Client"
+          DestinationFolder="$(BannerlordServerPath)\Modules\PublicSkirmish\bin\Win64_Shipping_Client"
           OverwriteReadOnlyFiles="true"/>
-    <Message Importance="high" Text="FlorenceSkirmishTR.dll kopyalandi -> $(BannerlordServerPath)\Modules\FlorenceSkirmishTR\bin\Win64_Shipping_Server"/>
+    <Message Importance="high" Text="PublicSkirmish.dll kopyalandi -> $(BannerlordServerPath)\Modules\PublicSkirmish\bin\Win64_Shipping_Server"/>
   </Target>
 
 </Project>

@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 
-namespace FlorenceSkirmishTR
+namespace PublicSkirmish
 {
     /// <summary>
     /// Bot ile iki yönlü köprü.
@@ -26,7 +26,7 @@ namespace FlorenceSkirmishTR
 
         public static void Start()
         {
-            var cfg = FlorenceConfig.Instance;
+            var cfg = SkirmishConfig.Instance;
             var prefix = $"http://127.0.0.1:{cfg.ListenPort}/";
             try
             {
@@ -114,7 +114,7 @@ namespace FlorenceSkirmishTR
 
         private static bool CheckAuth(HttpListenerRequest req)
         {
-            var token = FlorenceConfig.Instance.BotToken;
+            var token = SkirmishConfig.Instance.BotToken;
             if (string.IsNullOrEmpty(token)) return true;
             var auth = req.Headers["Authorization"] ?? "";
             var got = auth.StartsWith("Bearer ") ? auth.Substring(7) : (req.Headers["x-florence-token"] ?? "");
@@ -136,13 +136,13 @@ namespace FlorenceSkirmishTR
 
         public static void PostLiveStats(object flatStats)
         {
-            var cfg = FlorenceConfig.Instance;
+            var cfg = SkirmishConfig.Instance;
             FirePost("/stats", new { lobbyId = cfg.LobbyId, lobbyName = cfg.LobbyName, stats = flatStats });
         }
 
         public static void PostMatchResult(object flatStats, MatchRecord record, string reason)
         {
-            var cfg = FlorenceConfig.Instance;
+            var cfg = SkirmishConfig.Instance;
             FirePost("/match-result", new
             {
                 lobbyId = cfg.LobbyId,
@@ -155,7 +155,7 @@ namespace FlorenceSkirmishTR
 
         private static void FirePost(string path, object body)
         {
-            var cfg = FlorenceConfig.Instance;
+            var cfg = SkirmishConfig.Instance;
             var url = cfg.BotBaseUrl.TrimEnd('/') + path;
             var json = JsonConvert.SerializeObject(body);
             Task.Run(async () =>

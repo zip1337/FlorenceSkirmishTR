@@ -21,7 +21,7 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: "8.0.x"
-      - run: dotnet build src/FlorenceSkirmishTR.csproj -c Release -p:BannerlordVersion=${{ matrix.bannerlord }}
+      - run: dotnet build src/PublicSkirmish.csproj -c Release -p:BannerlordVersion=${{ matrix.bannerlord }}
 
   module:
     runs-on: ubuntu-latest

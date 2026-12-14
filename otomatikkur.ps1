@@ -6,7 +6,7 @@ $ErrorActionPreference = "Continue"
 function Say($t, $c = "Gray") { Write-Host $t -ForegroundColor $c }
 
 Say "=============================================================" Cyan
-Say "  FlorenceSkirmishTR v3 - OTOMATIK KURULUM (mod tarafi)" Cyan
+Say "  PublicSkirmish v4 - OTOMATIK KURULUM (mod tarafi)" Cyan
 Say "  zip1337 tarafindan ozenle hazirlandi" DarkCyan
 Say "=============================================================" Cyan
 
@@ -83,7 +83,7 @@ if (-not $has6) {
 
 # ---------- [3/7] Derleme ----------
 Say "`n[3/7] Mod derleniyor..." Yellow
-& $dotnet build "$PSScriptRoot\src\FlorenceSkirmishTR.csproj" -c Release -p:BannerlordServerPath=$ServerPath
+& $dotnet build "$PSScriptRoot\src\PublicSkirmish.csproj" -c Release -p:BannerlordServerPath=$ServerPath
 if ($LASTEXITCODE -ne 0) {
     Say "`n  DERLEME HATASI - ciktiyi OLDUGU GIBI kopyala; tek dosyalik duzeltmedir." Red
     exit 1
@@ -91,20 +91,25 @@ if ($LASTEXITCODE -ne 0) {
 
 # ---------- [4/7] Modul dosyalari ----------
 Say "`n[4/7] Modul dosyalari..." Yellow
-$modDir = "$ServerPath\Modules\FlorenceSkirmishTR"
+$modDir = "$ServerPath\Modules\PublicSkirmish"
 New-Item -ItemType Directory -Force -Path $modDir | Out-Null
 Copy-Item "$PSScriptRoot\SubModule.xml" "$modDir\SubModule.xml" -Force
-$dll = "$modDir\bin\Win64_Shipping_Server\FlorenceSkirmishTR.dll"
+$dll = "$modDir\bin\Win64_Shipping_Server\PublicSkirmish.dll"
 if (-not (Test-Path $dll)) { Say "  HATA: DLL yok: $dll" Red; exit 1 }
 $hash = (Get-FileHash $dll -Algorithm SHA256).Hash.Substring(0, 12)
 Say ("  OK: DLL {0} byte  sha={1}..." -f (Get-Item $dll).Length, $hash) Green
-$dllC = "$modDir\bin\Win64_Shipping_Client\FlorenceSkirmishTR.dll"
+$dllC = "$modDir\bin\Win64_Shipping_Client\PublicSkirmish.dll"
 if (Test-Path $dllC) { Say "  OK: Client kopyasi da var (playerhosted zirhi)" Green }
 else { Say "  UYARI: Client kopyasi yok - csproj eski olabilir" Yellow }
 
 # ---------- [5/7] fsk_config.json ----------
 Say "`n[5/7] Config..." Yellow
 $cfgPath = "$modDir\fsk_config.json"
+$oldModDir = "$ServerPath\Modules\FlorenceSkirmishTR"
+if (-not (Test-Path $cfgPath) -and (Test-Path "$oldModDir\fsk_config.json")) {
+    Copy-Item "$oldModDir\fsk_config.json" $cfgPath
+    Say "  Eski FlorenceSkirmishTR ayarlari alindi." Green
+}
 $cfg = if (Test-Path $cfgPath) { Get-Content $cfgPath -Raw | ConvertFrom-Json } else { $null }
 if (-not $BotToken) {
     if ($cfg -and $cfg.BotToken) { $BotToken = $cfg.BotToken; Say "  Mevcut token korunuyor." Gray }
@@ -129,7 +134,7 @@ foreach ($l in $lobiler) {
     if (Test-Path $f) { Say ("  var, dokunulmadi: flrc_" + $l.id + ".txt") Gray; continue }
     @(
         ("ServerName [FLRC] " + $l.ad + " | Skirmish MM | Kingdom of Florence | discord.gg/florence"),
-        "WelcomeMessage FlorenceSkirmishTR MM sunucusu - zip1337. Maca girmek icin: !dogrula KOD",
+        "WelcomeMessage PublicSkirmish MM sunucusu - zip1337. Maca girmek icin: !dogrula KOD",
         "GameType Skirmish",
         "CultureTeam1 vlandia",
         "CultureTeam2 battania",
@@ -142,6 +147,10 @@ foreach ($l in $lobiler) {
 
 # ---------- [7/7] Son kontrol + yol haritasi ----------
 Say "`n[7/7] Son kontrol..." Yellow
+if (Test-Path $oldModDir) {
+    Say "  ONEMLI: Modulun adi degisti. Sunucunun ve botun modul listesinde FlorenceSkirmishTR yerine PublicSkirmish yaz; ikisini birlikte yukleme." Yellow
+    Say "  Oyuncu istatistikleri ilk acilista yeni klasore kopyalanir. Eski klasoru kontrol etmeden silme." Yellow
+}
 if (Test-Path "$ServerPath\Modules\FlorenceStatistics") {
     Say "  BILGI: Eski Modules\FlorenceStatistics klasoru duruyor. Bot artik modul listesini kendi gecirdigi icin YUKLENMEZ; istersen sonra sil." DarkYellow
 }

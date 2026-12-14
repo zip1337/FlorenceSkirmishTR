@@ -1,0 +1,39 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+      - name: Derle ve modül klasörünü hazırla
+        run: |
+          dotnet build src/FlorenceSkirmishTR.csproj -c Release
+          module=dist/FlorenceSkirmishTR
+          for platform in Win64_Shipping_Server Win64_Shipping_Client; do
+            mkdir -p "$module/bin/$platform"
+            cp src/bin/Release/FlorenceSkirmishTR.dll "$module/bin/$platform/"
+          done
+          cp SubModule.xml LICENSE README.md "$module/"
+      - uses: zip1337/bannerlord-mod-check@v1
+        with:
+          path: dist/FlorenceSkirmishTR
+          expect-version: ${{ github.ref_name }}
+          require-binaries: true
+      - name: Yayımla
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          (cd dist && zip -r "../FlorenceSkirmishTR-$TAG.zip" FlorenceSkirmishTR)
+          awk -v v="${TAG#v}" '/^## \[/ {on = index($0, "[" v "]") > 0; next} /^\[/ {on = 0} on' CHANGELOG.md > notes.md
+          gh release create "$TAG" "FlorenceSkirmishTR-$TAG.zip" --title "$TAG" --notes-file notes.md

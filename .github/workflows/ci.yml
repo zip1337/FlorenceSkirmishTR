@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    # Oyun gerekmez: API imzaları NuGet'teki referans paketlerinden gelir (BUTR).
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        bannerlord: ["1.4.8.119303", "1.5.7.125802"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+      - run: dotnet build src/FlorenceSkirmishTR.csproj -c Release -p:BannerlordVersion=${{ matrix.bannerlord }}
+
+  module:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: zip1337/bannerlord-mod-check@v1

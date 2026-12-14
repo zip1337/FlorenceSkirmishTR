@@ -48,7 +48,7 @@ namespace FlorenceSkirmishTR
             MatchRecord combined, string winnerTeam, string reason)
         {
             var m = dir.M;
-            var rows = CombinedRows(dir, behavior, combined);
+            var rows = CombinedRows(dir, combined);
             var players = MapEntries(dir, rows);
 
             var mvp = players.OrderByDescending(p => p.Score).FirstOrDefault();
@@ -79,14 +79,11 @@ namespace FlorenceSkirmishTR
             };
         }
 
-        /// <summary>Faz kayıtlarını + aktif mission verisini tek MatchRecord'da birleştirir.</summary>
-        public static MatchRecord BuildCombinedRecord(MatchDirector dir,
-            StatsMissionBehavior behavior, List<MatchRecord> phaseRecords)
+        /// <summary>Kapanmış faz kayıtlarını tek MatchRecord'da birleştirir.</summary>
+        public static MatchRecord BuildCombinedRecord(MatchDirector dir, List<MatchRecord> phaseRecords)
         {
             var m = dir.M;
             var all = new List<MatchRecord>(phaseRecords ?? new List<MatchRecord>());
-            var liveRecord = behavior?.SnapshotRecord();
-            if (liveRecord != null) all.Add(liveRecord);
 
             var combined = new MatchRecord
             {
@@ -147,8 +144,7 @@ namespace FlorenceSkirmishTR
             return list.OrderByDescending(p => p.Score).ToList();
         }
 
-        private static List<FlatPlayer> CombinedRows(MatchDirector dir,
-            StatsMissionBehavior behavior, MatchRecord combined)
+        private static List<FlatPlayer> CombinedRows(MatchDirector dir, MatchRecord combined)
         {
             // combined.Players -> flat satırlar
             var res = new List<FlatPlayer>();
